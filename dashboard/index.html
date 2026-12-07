@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar: pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="radar-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="tagline">
+          Every protocol that records no token yet, ranked by what its launch would be worth and what to do to farm it.
+        </p>
+      </div>
+    </div>
+    <dl class="provenance">
+      <div><dt>Snapshot</dt><dd id="as-of">loading</dd></div>
+      <div><dt>Model</dt><dd id="model-version">loading</dd></div>
+      <div><dt>Data</dt><dd>sealed, offline</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button type="button" class="tab" data-tab="board" aria-pressed="true">Board</button>
+  <button type="button" class="tab" data-tab="sectors" aria-pressed="false">Sectors</button>
+  <button type="button" class="tab" data-tab="method" aria-pressed="false">How the value is worked out</button>
+</nav>
+
+<main>
+  <section id="view-board" class="view">
+    <form class="controls" id="controls" role="search" aria-label="Filter the board" onsubmit="return false">
+      <label class="field grow">
+        <span>Search</span>
+        <input id="q" type="search" placeholder="protocol, sector or chain (press /)" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Sector</span>
+        <select id="category"></select>
+      </label>
+      <label class="field">
+        <span>Chain</span>
+        <select id="chain"></select>
+      </label>
+      <label class="field">
+        <span>Tier</span>
+        <select id="tier">
+          <option value="all">any tier</option>
+          <option value="S">S: farm now</option>
+          <option value="A">A: strong</option>
+          <option value="B">B: workable</option>
+          <option value="C">C: thin</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Rank by</span>
+        <select id="sort">
+          <option value="rank">board rank (implied value)</option>
+          <option value="score">farm score</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="name">name</option>
+        </select>
+      </label>
+      <label class="field check">
+        <input id="watchlist" type="checkbox">
+        <span>Watchlist only</span>
+      </label>
+      <button type="button" class="ghost" id="reset">Reset</button>
+    </form>
+
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table id="board-table">
+        <caption class="visually-hidden">Pre-token protocols ranked by implied launch value</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="num">#</th>
+            <th scope="col">Protocol</th>
+            <th scope="col">Sector</th>
+            <th scope="col" class="num">TVL</th>
+            <th scope="col" class="num">7d</th>
+            <th scope="col" class="num">Implied value</th>
+            <th scope="col" class="num">Farm score</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-sectors" class="view" hidden>
+    <p class="lede">
+      Each sector's multiple is the value its token keeps per dollar of TVL. The table pairs that multiple with
+      the sector's live tokens, so the assumption can be checked against what the market already pays.
+    </p>
+    <div class="table-wrap">
+      <table id="sector-table">
+        <caption class="visually-hidden">Sectors, their multiples, and their live tokens</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sector</th>
+            <th scope="col" class="num">Rows</th>
+            <th scope="col" class="num">Watchlist</th>
+            <th scope="col" class="num">TVL</th>
+            <th scope="col" class="num">Median implied</th>
+            <th scope="col" class="num">Multiple</th>
+            <th scope="col" class="num">Live tokens</th>
+            <th scope="col" class="num">Live mcap / TVL</th>
+          </tr>
+        </thead>
+        <tbody id="sector-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-method" class="view" hidden>
+    <div class="method" id="method"></div>
+  </section>
+</main>
+
+<aside id="detail" class="detail" hidden aria-label="Protocol detail">
+  <div class="detail-inner" id="detail-inner"></div>
+</aside>
+
+<footer class="foot">
+  <p>
+    Implied value is this entry's own claim from the snapshot's record, not a prediction that a token is issued and
+    not a figure make.fun publishes. No protocol name is special-cased: every row is the same function of its record,
+    so a protocol the snapshot gains tomorrow is scored the same way.
+  </p>
+  <p id="foot-counts"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
